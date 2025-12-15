@@ -60,17 +60,18 @@ connectDB()
 
 // 7. Rutas protegidas con API Key (admin interno)
 // 1* Middleware para verificar la API Key entre proxy y backend
-const apiKeyMiddleware = (req, res, next) => {
-  const key = req.headers["x-api-key"];
-  if (!key || key !== API_KEY) {
-    return res.status(403).json({ error: "API Key inválida" });
-  }
-  next();
-};
+
+// const apiKeyMiddleware = (req, res, next) => {
+//   const key = req.headers["x-api-key"];
+//   if (!key || key !== API_KEY) {
+//     return res.status(403).json({ error: "API Key inválida" });
+//   }
+//   next();
+// };
 
 // 5. Rutas de búsqueda (DEBEN USAR CORS)
 // 1* info que se envia al proxy-frontend
-app.get("/recent-properties", apiKeyMiddleware, async (req, res) => {
+app.get("/recent-properties", async (req, res) => {
   try {
     const properties = await Inmueble.find().sort({ createdAt: -1 }).limit(8);
 
@@ -101,7 +102,7 @@ app.get("/recent-properties", apiKeyMiddleware, async (req, res) => {
   }
 });
 
-app.get("/search", apiKeyMiddleware, async (req, res) => {
+app.get("/search", async (req, res) => {
   try {
     const { max, search, propiedad } = req.query;
 
