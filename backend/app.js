@@ -60,7 +60,10 @@ connectDB()
 
 // 7. Rutas protegidas con API Key (admin interno)
 // 1* Middleware para verificar la API Key entre proxy y backend
+<<<<<<< Updated upstream
 
+=======
+>>>>>>> Stashed changes
 // const apiKeyMiddleware = (req, res, next) => {
 //   const key = req.headers["x-api-key"];
 //   if (!key || key !== API_KEY) {
